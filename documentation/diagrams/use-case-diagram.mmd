@@ -1,0 +1,26 @@
+%% Khaadi E-Commerce — Use Case Diagram (Mermaid 10 compatible)
+%% Open documentation/diagrams/use-case-diagram.html in a browser
+
+usecaseDiagram
+    actor "Customer (Guest)" as Customer
+    actor "QA Engineer" as QA
+    actor "Admin (Future)" as Admin
+
+    rectangle "Khaadi E-Commerce Web Application" {
+        Customer --> (Browse Homepage)
+        Customer --> (Navigate Site Menu)
+        Customer --> (View Product Catalog)
+        Customer --> (View Product Detail)
+        Customer --> (Select Product Size)
+        Customer --> (Search Products)
+        Customer --> (Filter Products)
+        Customer --> (Add to Bag)
+        Customer --> (View Shopping Cart)
+        Customer --> (Remove from Cart)
+        Customer --> (View Order Summary)
+        Customer --> (Read Info Pages)
+        Customer --> (View InstKhaadi Feed)
+        QA --> (Run Selenium Tests)
+        QA --> (View Test Dashboard)
+        Admin --> (Manage Products)
+    }

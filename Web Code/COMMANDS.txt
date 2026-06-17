@@ -1,0 +1,117 @@
+================================================================================
+KHAADI WEBSITE — SELENIUM TESTING COMMANDS
+================================================================================
+Project folder: c:\Users\Admin\Downloads\Web Code\Web Code
+
+Use PowerShell or Command Prompt. Copy and run one block at a time.
+
+================================================================================
+PREREQUISITES (install once on your PC)
+================================================================================
+
+1. Python 3.10 or newer
+   https://www.python.org/downloads/
+   (Check "Add Python to PATH" during install)
+
+2. Google Chrome browser
+   https://www.google.com/chrome/
+
+
+================================================================================
+ONE-TIME SETUP (install Python packages)
+================================================================================
+
+cd "c:\Users\Admin\Downloads\Web Code\Web Code"
+
+pip install -r requirements.txt
+
+
+================================================================================
+GO TO PROJECT FOLDER (run before other commands)
+================================================================================
+
+cd "c:\Users\Admin\Downloads\Web Code\Web Code"
+
+
+================================================================================
+RUN SELENIUM TESTS
+================================================================================
+
+--- All tests (full suite, ~7 minutes) ---
+pytest
+
+--- Run tests and open results dashboard in browser ---
+python run_tests.py
+
+--- Smoke tests only (homepage + navigation, faster) ---
+pytest -m smoke
+
+--- Cart tests only ---
+pytest -m cart
+
+--- Catalog, search, and filter tests ---
+pytest -m catalog
+
+--- Run one test file ---
+pytest tests/test_cart.py -v
+pytest tests/test_homepage.py -v
+pytest tests/test_navigation.py -v
+pytest tests/test_catalog.py -v
+pytest tests/test_product_detail.py -v
+pytest tests/test_search_filters.py -v
+
+--- Run a single test ---
+pytest tests/test_homepage.py::test_homepage_title_and_logo -v
+
+--- Show Chrome browser while tests run (PowerShell) ---
+$env:HEADLESS="0"; pytest
+
+--- Show Chrome browser while tests run (Command Prompt) ---
+set HEADLESS=0 && pytest
+
+
+================================================================================
+VIEW TEST RESULTS DASHBOARD
+================================================================================
+
+--- Open dashboard after pytest (PowerShell) ---
+start test-dashboard.html
+
+--- Or double-click this file in File Explorer ---
+test-dashboard.html
+
+--- Raw JSON results ---
+test-results\results.json
+
+--- From website ---
+Open index.html → footer → "Test Results"
+
+
+================================================================================
+CHECK INSTALLATION (optional)
+================================================================================
+
+python --version
+pip --version
+pytest --version
+
+
+================================================================================
+QUICK START (full workflow)
+================================================================================
+
+cd "c:\Users\Admin\Downloads\Web Code\Web Code"
+pip install -r requirements.txt
+python run_tests.py
+
+
+================================================================================
+NOTES
+================================================================================
+
+- You do NOT need to run "python -m http.server" — pytest starts the site automatically.
+- ChromeDriver is downloaded automatically on first test run.
+- test-dashboard.html is updated after every pytest run.
+- If tests fail, open test-dashboard.html to see which test failed and why.
+
+================================================================================

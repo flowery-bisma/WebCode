@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Now Happening - Khaadi</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <!-- Header & Navigation -->
+    <header class="header">
+      <div class="header__container">
+        <div class="header__logo"><a href="index.html" style="color: inherit;">KHAADI</a></div>
+
+        <nav class="header__nav">
+          <a href="index.html" class="header__nav-link">Home</a>
+          <a href="fabric.html" class="header__nav-link">Fabric</a>
+          <a href="ready-to-wear.html" class="header__nav-link">Pret</a>
+          <a href="new-in.html" class="header__nav-link">New In</a>
+          <a href="sale.html" class="header__nav-link">Sale</a>
+          <a href="instakhaadi.html" class="header__nav-link">InstKhaadi</a>
+          <a href="now-happening.html" class="header__nav-link">Now Happening</a>
+        </nav>
+
+        <div class="header__icons">
+          <button class="header__icon-btn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+          </button>
+
+          <button class="header__icon-btn" id="cart-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <div class="header__cart-count" id="cart-count" style="display: none">0</div>
+          </button>
+
+          <div class="header__hamburger" id="hamburger">
+            <div class="header__hamburger-line"></div>
+            <div class="header__hamburger-line"></div>
+            <div class="header__hamburger-line"></div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="header__mobile-menu" id="mobile-menu">
+        <a href="index.html" class="header__mobile-menu-link">Home</a>
+        <a href="fabric.html" class="header__mobile-menu-link">Fabric</a>
+        <a href="ready-to-wear.html" class="header__mobile-menu-link">Pret</a>
+        <a href="new-in.html" class="header__mobile-menu-link">New In</a>
+        <a href="sale.html" class="header__mobile-menu-link">Sale</a>
+        <a href="instakhaadi.html" class="header__mobile-menu-link">InstKhaadi</a>
+        <a href="now-happening.html" class="header__mobile-menu-link">Now Happening</a>
+      </nav>
+    </header>
+
+    <!-- Page Section -->
+    <section class="section">
+      <div class="container">
+        <h1 class="section__title">Now Happening</h1>
+        <p class="section__subtitle">Latest news, events, and behind-the-scenes stories from Khaadi</p>
+      </div>
+    </section>
+
+    <!-- Blog Grid -->
+    <section style="padding: var(--spacing-xl) var(--spacing-md)">
+      <div class="container">
+        <div id="blog-grid">
+          <!-- Blog posts will be rendered here -->
+          <div class="blog-card">
+            <img
+              src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=400&fit=crop"
+              alt="Summer Collection Launch"
+              class="blog-card__image"
+            />
+            <p class="blog-card__date">January 5, 2025</p>
+            <h2 class="blog-card__title">Summer Collection 2025 Announced</h2>
+            <p class="blog-card__excerpt">
+              We are thrilled to announce our latest summer collection featuring vibrant colors, traditional patterns,
+              and modern designs. Get ready for the season with our exclusive new arrivals.
+            </p>
+            <a href="#" class="blog-card__link">Read More →</a>
+          </div>
+
+          <div class="blog-card">
+            <img
+              src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=400&fit=crop"
+              alt="Behind the Scenes"
+              class="blog-card__image"
+            />
+            <p class="blog-card__date">January 2, 2025</p>
+            <h2 class="blog-card__title">Behind the Scenes: Our Design Process</h2>
+            <p class="blog-card__excerpt">
+              Discover how our talented design team creates beautiful collections inspired by tradition and
+              contemporary aesthetics. From sketches to final products, learn about our creative journey.
+            </p>
+            <a href="#" class="blog-card__link">Read More →</a>
+          </div>
+
+          <div class="blog-card">
+            <img
+              src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=400&fit=crop"
+              alt="Sustainability Initiative"
+              class="blog-card__image"
+            />
+            <p class="blog-card__date">December 28, 2024</p>
+            <h2 class="blog-card__title">Our Commitment to Sustainability</h2>
+            <p class="blog-card__excerpt">
+              At Khaadi, we are dedicated to sustainable fashion practices. Learn about our eco-friendly initiatives,
+              ethical sourcing, and how we are making a difference in the fashion industry.
+            </p>
+            <a href="#" class="blog-card__link">Read More →</a>
+          </div>
+
+          <div class="blog-card">
+            <img
+              src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=400&fit=crop"
+              alt="Customer Stories"
+              class="blog-card__image"
+            />
+            <p class="blog-card__date">December 20, 2024</p>
+            <h2 class="blog-card__title">Customer Stories: Your Khaadi Moments</h2>
+            <p class="blog-card__excerpt">
+              We love hearing about how you style and wear Khaadi. Featured this month are beautiful customer photos
+              and stories showcasing the versatility and elegance of our collections.
+            </p>
+            <a href="#" class="blog-card__link">Read More →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer__grid">
+        <div>
+          <h3 class="footer__section-title">About Khaadi</h3>
+          <a href="about.html" class="footer__link">Our Story</a>
+          <a href="sustainability.html" class="footer__link">Sustainability</a>
+          <a href="#" class="footer__link">Careers</a>
+        </div>
+
+        <div>
+          <h3 class="footer__section-title">Customer Service</h3>
+          <a href="contact.html" class="footer__link">Contact Us</a>
+          <a href="shipping.html" class="footer__link">Shipping Info</a>
+          <a href="returns.html" class="footer__link">Returns</a>
+        </div>
+
+        <div>
+          <h3 class="footer__section-title">Policies</h3>
+          <a href="privacy-policy.html" class="footer__link">Privacy Policy</a>
+          <a href="terms.html" class="footer__link">Terms of Service</a>
+          <a href="size-guide.html" class="footer__link">Size Guide</a>
+        </div>
+
+        <div>
+          <h3 class="footer__section-title">Follow Us</h3>
+          <a href="#" class="footer__link">Instagram</a>
+          <a href="#" class="footer__link">Facebook</a>
+          <a href="#" class="footer__link">Pinterest</a>
+        </div>
+      </div>
+
+      <div class="footer__bottom">&copy; 2025 Khaadi. All rights reserved.</div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

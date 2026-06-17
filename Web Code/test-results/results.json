@@ -1,0 +1,321 @@
+{
+  "project": "Khaadi Website",
+  "framework": "Selenium + pytest",
+  "generatedAt": "2026-05-20T09:37:36.640288+00:00",
+  "exitStatus": 0,
+  "summary": {
+    "total": 13,
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "duration": 13.35
+  },
+  "suites": [
+    {
+      "file": "tests\\test_homepage.py",
+      "label": "Homepage",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "tests": [
+        {
+          "id": "tests/test_homepage.py::test_homepage_title_and_logo",
+          "name": "test homepage title and logo",
+          "status": "passed",
+          "duration": 0.52,
+          "message": "",
+          "markers": [
+            "smoke"
+          ]
+        },
+        {
+          "id": "tests/test_homepage.py::test_homepage_new_arrivals_grid",
+          "name": "test homepage new arrivals grid",
+          "status": "passed",
+          "duration": 0.5,
+          "message": "",
+          "markers": [
+            "smoke"
+          ]
+        },
+        {
+          "id": "tests/test_homepage.py::test_hero_slider_dot_changes_active_slide",
+          "name": "test hero slider dot changes active slide",
+          "status": "passed",
+          "duration": 0.72,
+          "message": "",
+          "markers": [
+            "smoke"
+          ]
+        },
+        {
+          "id": "tests/test_homepage.py::test_category_tiles_link_to_catalog_pages",
+          "name": "test category tiles link to catalog pages",
+          "status": "passed",
+          "duration": 1.75,
+          "message": "",
+          "markers": [
+            "smoke"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "tests\\test_navigation.py",
+      "label": "Navigation",
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "tests": [
+        {
+          "id": "tests/test_navigation.py::test_header_nav_links[Home-index.html-Khaadi]",
+          "name": "test header nav links (Home-index.html-Khaadi)",
+          "status": "passed",
+          "duration": 0.74,
+          "message": "",
+          "markers": [
+            "smoke"
+          ]
+        },
+        {
+          "id": "tests/test_navigation.py::test_header_nav_links[Fabric-fabric.html-Fabric]",
+          "name": "test header nav links (Fabric-fabric.html-Fabric)",
+          "status": "passed",
+          "duration": 0.73,
+          "message": "",
+          "markers": [
+            "smoke"
+          ]
+        },
+        {
+          "id": "tests/test_navigation.py::test_header_nav_links[Pret-ready-to-wear.html-Pret]",
+          "name": "test header nav links (Pret-ready-to-wear.html-Pret)",
+          "status": "passed",
+          "duration": 0.75,
+          "message": "",
+          "markers": [
+            "smoke"
+          ]
+        },
+        {
+          "id": "tests/test_navigation.py::test_header_nav_links[New In-new-in.html-New In]",
+          "name": "test header nav links (New In-new-in.html-New In)",
+          "status": "passed",
+          "duration": 0.85,
+          "message": "",
+          "markers": [
+            "smoke"
+          ]
+        },
+        {
+          "id": "tests/test_navigation.py::test_header_nav_links[Sale-sale.html-Sale]",
+          "name": "test header nav links (Sale-sale.html-Sale)",
+          "status": "passed",
+          "duration": 0.88,
+          "message": "",
+          "markers": [
+            "smoke"
+          ]
+        },
+        {
+          "id": "tests/test_navigation.py::test_header_nav_links[InstKhaadi-instakhaadi.html-InstKhaadi]",
+          "name": "test header nav links (InstKhaadi-instakhaadi.html-InstKhaadi)",
+          "status": "passed",
+          "duration": 0.82,
+          "message": "",
+          "markers": [
+            "smoke"
+          ]
+        },
+        {
+          "id": "tests/test_navigation.py::test_header_nav_links[Now Happening-now-happening.html-Now Happening]",
+          "name": "test header nav links (Now Happening-now-happening.html-Now Happening)",
+          "status": "passed",
+          "duration": 2.13,
+          "message": "",
+          "markers": [
+            "smoke"
+          ]
+        },
+        {
+          "id": "tests/test_navigation.py::test_logo_returns_to_home",
+          "name": "test logo returns to home",
+          "status": "passed",
+          "duration": 0.72,
+          "message": "",
+          "markers": [
+            "smoke"
+          ]
+        },
+        {
+          "id": "tests/test_navigation.py::test_footer_links_about_and_policies",
+          "name": "test footer links about and policies",
+          "status": "passed",
+          "duration": 2.23,
+          "message": "",
+          "markers": [
+            "smoke"
+          ]
+        }
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "id": "tests/test_homepage.py::test_homepage_title_and_logo",
+      "name": "test homepage title and logo",
+      "file": "tests\\test_homepage.py",
+      "module": "Homepage",
+      "status": "passed",
+      "duration": 0.52,
+      "message": "",
+      "markers": [
+        "smoke"
+      ]
+    },
+    {
+      "id": "tests/test_homepage.py::test_homepage_new_arrivals_grid",
+      "name": "test homepage new arrivals grid",
+      "file": "tests\\test_homepage.py",
+      "module": "Homepage",
+      "status": "passed",
+      "duration": 0.5,
+      "message": "",
+      "markers": [
+        "smoke"
+      ]
+    },
+    {
+      "id": "tests/test_homepage.py::test_hero_slider_dot_changes_active_slide",
+      "name": "test hero slider dot changes active slide",
+      "file": "tests\\test_homepage.py",
+      "module": "Homepage",
+      "status": "passed",
+      "duration": 0.72,
+      "message": "",
+      "markers": [
+        "smoke"
+      ]
+    },
+    {
+      "id": "tests/test_homepage.py::test_category_tiles_link_to_catalog_pages",
+      "name": "test category tiles link to catalog pages",
+      "file": "tests\\test_homepage.py",
+      "module": "Homepage",
+      "status": "passed",
+      "duration": 1.75,
+      "message": "",
+      "markers": [
+        "smoke"
+      ]
+    },
+    {
+      "id": "tests/test_navigation.py::test_header_nav_links[Home-index.html-Khaadi]",
+      "name": "test header nav links (Home-index.html-Khaadi)",
+      "file": "tests\\test_navigation.py",
+      "module": "Navigation",
+      "status": "passed",
+      "duration": 0.74,
+      "message": "",
+      "markers": [
+        "smoke"
+      ]
+    },
+    {
+      "id": "tests/test_navigation.py::test_header_nav_links[Fabric-fabric.html-Fabric]",
+      "name": "test header nav links (Fabric-fabric.html-Fabric)",
+      "file": "tests\\test_navigation.py",
+      "module": "Navigation",
+      "status": "passed",
+      "duration": 0.73,
+      "message": "",
+      "markers": [
+        "smoke"
+      ]
+    },
+    {
+      "id": "tests/test_navigation.py::test_header_nav_links[Pret-ready-to-wear.html-Pret]",
+      "name": "test header nav links (Pret-ready-to-wear.html-Pret)",
+      "file": "tests\\test_navigation.py",
+      "module": "Navigation",
+      "status": "passed",
+      "duration": 0.75,
+      "message": "",
+      "markers": [
+        "smoke"
+      ]
+    },
+    {
+      "id": "tests/test_navigation.py::test_header_nav_links[New In-new-in.html-New In]",
+      "name": "test header nav links (New In-new-in.html-New In)",
+      "file": "tests\\test_navigation.py",
+      "module": "Navigation",
+      "status": "passed",
+      "duration": 0.85,
+      "message": "",
+      "markers": [
+        "smoke"
+      ]
+    },
+    {
+      "id": "tests/test_navigation.py::test_header_nav_links[Sale-sale.html-Sale]",
+      "name": "test header nav links (Sale-sale.html-Sale)",
+      "file": "tests\\test_navigation.py",
+      "module": "Navigation",
+      "status": "passed",
+      "duration": 0.88,
+      "message": "",
+      "markers": [
+        "smoke"
+      ]
+    },
+    {
+      "id": "tests/test_navigation.py::test_header_nav_links[InstKhaadi-instakhaadi.html-InstKhaadi]",
+      "name": "test header nav links (InstKhaadi-instakhaadi.html-InstKhaadi)",
+      "file": "tests\\test_navigation.py",
+      "module": "Navigation",
+      "status": "passed",
+      "duration": 0.82,
+      "message": "",
+      "markers": [
+        "smoke"
+      ]
+    },
+    {
+      "id": "tests/test_navigation.py::test_header_nav_links[Now Happening-now-happening.html-Now Happening]",
+      "name": "test header nav links (Now Happening-now-happening.html-Now Happening)",
+      "file": "tests\\test_navigation.py",
+      "module": "Navigation",
+      "status": "passed",
+      "duration": 2.13,
+      "message": "",
+      "markers": [
+        "smoke"
+      ]
+    },
+    {
+      "id": "tests/test_navigation.py::test_logo_returns_to_home",
+      "name": "test logo returns to home",
+      "file": "tests\\test_navigation.py",
+      "module": "Navigation",
+      "status": "passed",
+      "duration": 0.72,
+      "message": "",
+      "markers": [
+        "smoke"
+      ]
+    },
+    {
+      "id": "tests/test_navigation.py::test_footer_links_about_and_policies",
+      "name": "test footer links about and policies",
+      "file": "tests\\test_navigation.py",
+      "module": "Navigation",
+      "status": "passed",
+      "duration": 2.23,
+      "message": "",
+      "markers": [
+        "smoke"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Khaadi — Use Case Diagram</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+      body {
+        font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+        background: #fff;
+        margin: 0;
+        padding: 32px;
+      }
+      h1 {
+        font-size: 22px;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+      p {
+        color: #555;
+        font-size: 14px;
+        margin-bottom: 24px;
+      }
+      .diagram-box {
+        border: 1px solid #e0e0e0;
+        padding: 24px;
+        background: #fafafa;
+        overflow-x: auto;
+      }
+      .mermaid {
+        display: flex;
+        justify-content: center;
+      }
+      .caption {
+        margin-top: 16px;
+        font-size: 13px;
+        color: #666;
+        text-align: center;
+      }
+      .legend {
+        margin-top: 24px;
+        font-size: 13px;
+        color: #444;
+        max-width: 900px;
+      }
+      .legend table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 8px;
+      }
+      .legend th,
+      .legend td {
+        border: 1px solid #e0e0e0;
+        padding: 8px 12px;
+        text-align: left;
+      }
+      .legend th {
+        background: #f4f4f4;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Figure 2.1 — Use Case Diagram</h1>
+    <p>Khaadi E-Commerce Web Application — Semester Project</p>
+
+    <div class="diagram-box">
+      <pre class="mermaid">
+usecaseDiagram
+    actor "Customer (Guest)" as Customer
+    actor "QA Engineer" as QA
+    actor "Admin (Future)" as Admin
+
+    rectangle "Khaadi E-Commerce Web Application" {
+        Customer --> (Browse Homepage)
+        Customer --> (Navigate Site Menu)
+        Customer --> (View Product Catalog)
+        Customer --> (View Product Detail)
+        Customer --> (Select Product Size)
+        Customer --> (Search Products)
+        Customer --> (Filter Products)
+        Customer --> (Add to Bag)
+        Customer --> (View Shopping Cart)
+        Customer --> (Remove from Cart)
+        Customer --> (View Order Summary)
+        Customer --> (Read Info Pages)
+        Customer --> (View InstKhaadi Feed)
+        QA --> (Run Selenium Tests)
+        QA --> (View Test Dashboard)
+        Admin --> (Manage Products)
+    }
+      </pre>
+    </div>
+
+    <p class="caption">
+      Actors: Customer (Guest), QA Engineer, Admin (Future) — System boundary: Khaadi E-Commerce Web Application
+    </p>
+
+    <div class="legend">
+      <strong>Use case reference</strong>
+      <table>
+        <tr><th>ID</th><th>Use case</th><th>Page / module</th></tr>
+        <tr><td>UC-01</td><td>Browse Homepage</td><td>index.html</td></tr>
+        <tr><td>UC-02</td><td>Navigate Site Menu</td><td>Header navigation</td></tr>
+        <tr><td>UC-03</td><td>View Product Catalog</td><td>fabric, pret, new-in, sale</td></tr>
+        <tr><td>UC-04</td><td>View Product Detail</td><td>product-detail.html</td></tr>
+        <tr><td>UC-05</td><td>Select Product Size</td><td>product-detail.html</td></tr>
+        <tr><td>UC-06</td><td>Search Products</td><td>fabric.html</td></tr>
+        <tr><td>UC-07</td><td>Filter Products</td><td>fabric.html</td></tr>
+        <tr><td>UC-08</td><td>Add to Bag</td><td>script.js / cart</td></tr>
+        <tr><td>UC-09</td><td>View Shopping Cart</td><td>cart.html</td></tr>
+        <tr><td>UC-10</td><td>Remove from Cart</td><td>cart.html</td></tr>
+        <tr><td>UC-11</td><td>View Order Summary</td><td>cart.html</td></tr>
+        <tr><td>UC-12</td><td>Read Info Pages</td><td>about, contact, policies</td></tr>
+        <tr><td>UC-13</td><td>View InstKhaadi Feed</td><td>instakhaadi.html</td></tr>
+        <tr><td>UC-14</td><td>Run Selenium Tests</td><td>pytest</td></tr>
+        <tr><td>UC-15</td><td>View Test Dashboard</td><td>test-dashboard.html</td></tr>
+        <tr><td>UC-16</td><td>Manage Products</td><td>Future / Admin</td></tr>
+      </table>
+    </div>
+
+    <script>
+      mermaid.initialize({
+        startOnLoad: true,
+        theme: "neutral",
+        securityLevel: "loose",
+      });
+    </script>
+  </body>
+</html>

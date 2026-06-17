@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Khaadi - Premium Fashion & Textiles</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <!-- Header & Navigation -->
+    <header class="header">
+      <div class="header__container">
+        <div class="header__logo"><a href="index.html" style="color: inherit;">KHAADI</a></div>
+
+        <!-- Desktop Navigation -->
+        <nav class="header__nav">
+          <a href="index.html" class="header__nav-link">Home</a>
+          <a href="fabric.html" class="header__nav-link">Fabric</a>
+          <a href="ready-to-wear.html" class="header__nav-link">Pret</a>
+          <a href="new-in.html" class="header__nav-link">New In</a>
+          <a href="sale.html" class="header__nav-link">Sale</a>
+          <a href="instakhaadi.html" class="header__nav-link">InstKhaadi</a>
+          <a href="now-happening.html" class="header__nav-link">Now Happening</a>
+        </nav>
+
+        <div class="header__icons">
+          <!-- Search Icon (for future implementation) -->
+          <button class="header__icon-btn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+          </button>
+
+          <!-- Cart Icon -->
+          <button class="header__icon-btn" id="cart-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <div class="header__cart-count" id="cart-count" style="display: none">0</div>
+          </button>
+
+          <!-- Hamburger Menu -->
+          <div class="header__hamburger" id="hamburger">
+            <div class="header__hamburger-line"></div>
+            <div class="header__hamburger-line"></div>
+            <div class="header__hamburger-line"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation -->
+      <nav class="header__mobile-menu" id="mobile-menu">
+        <a href="index.html" class="header__mobile-menu-link">Home</a>
+        <a href="fabric.html" class="header__mobile-menu-link">Fabric</a>
+        <a href="ready-to-wear.html" class="header__mobile-menu-link">Pret</a>
+        <a href="new-in.html" class="header__mobile-menu-link">New In</a>
+        <a href="sale.html" class="header__mobile-menu-link">Sale</a>
+        <a href="instakhaadi.html" class="header__mobile-menu-link">InstKhaadi</a>
+        <a href="now-happening.html" class="header__mobile-menu-link">Now Happening</a>
+      </nav>
+    </header>
+
+    <!-- Hero Slider -->
+    <section class="hero">
+      <div class="hero__slide active">
+        <img
+          src="pics/banner1.png"
+          alt="Elegant Fashion"
+          class="hero__image"
+        />
+        <div class="hero__content">
+          <h1 class="hero__title">Summer Collection</h1>
+          <p class="hero__subtitle">Discover our latest premium fabrics and ready-to-wear pieces</p>
+        </div>
+      </div>
+
+      <div class="hero__slide">
+        <img
+          src="pics/banner2.png"
+          alt="New Arrivals"
+          class="hero__image"
+        />
+        <div class="hero__content">
+          <h1 class="hero__title">New Arrivals</h1>
+          <p class="hero__subtitle">Explore our exclusive new designs and patterns</p>
+        </div>
+      </div>
+
+      <div class="hero__slide">
+        <img
+          src="pics/banner3.png"
+          alt="Limited Sale"
+          class="hero__image"
+        />
+        <div class="hero__content">
+          <h1 class="hero__title">Limited Sale</h1>
+          <p class="hero__subtitle">Up to 50% off on selected items</p>
+        </div>
+      </div>
+
+      <div class="hero__controls">
+        <div class="hero__dot active"></div>
+        <div class="hero__dot"></div>
+        <div class="hero__dot"></div>
+      </div>
+    </section>
+
+    <!-- Category Section -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section__title">Shop by Category</h2>
+        <div class="category-grid">
+          <a href="fabric.html" class="category-tile">
+            <img
+              src="pics/banner1.png"
+              alt="Fabric"
+              class="category-tile__image"
+            />
+            <div class="category-tile__overlay">
+              <div class="category-tile__name">Fabrics</div>
+            </div>
+          </a>
+
+          <a href="ready-to-wear.html" class="category-tile">
+            <img
+              src="pics/banner2.png"
+              alt="Ready to Wear"
+              class="category-tile__image"
+            />
+            <div class="category-tile__overlay">
+              <div class="category-tile__name">Pret</div>
+            </div>
+          </a>
+
+          <a href="new-in.html" class="category-tile">
+            <img
+              src="pics/banner3.png"
+              alt="New In"
+              class="category-tile__image"
+            />
+            <div class="category-tile__overlay">
+              <div class="category-tile__name">New In</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- New Arrivals Section -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section__title">New Arrivals</h2>
+        <p class="section__subtitle">Explore our latest collection of premium fabrics and ready-to-wear pieces</p>
+        <div class="grid" id="products-grid"></div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer__grid">
+        <div>
+          <h3 class="footer__section-title">About Khaadi</h3>
+          <a href="about.html" class="footer__link">Our Story</a>
+          <a href="sustainability.html" class="footer__link">Sustainability</a>
+          <a href="#" class="footer__link">Careers</a>
+        </div>
+
+        <div>
+          <h3 class="footer__section-title">Customer Service</h3>
+          <a href="contact.html" class="footer__link">Contact Us</a>
+          <a href="shipping.html" class="footer__link">Shipping Info</a>
+          <a href="returns.html" class="footer__link">Returns</a>
+        </div>
+
+        <div>
+          <h3 class="footer__section-title">Policies</h3>
+          <a href="privacy-policy.html" class="footer__link">Privacy Policy</a>
+          <a href="terms.html" class="footer__link">Terms of Service</a>
+          <a href="size-guide.html" class="footer__link">Size Guide</a>
+          <a href="test-dashboard.html" class="footer__link">Test Results</a>
+        </div>
+
+        <div>
+          <h3 class="footer__section-title">Follow Us</h3>
+          <a href="#" class="footer__link">Instagram</a>
+          <a href="#" class="footer__link">Facebook</a>
+          <a href="#" class="footer__link">Pinterest</a>
+        </div>
+      </div>
+
+      <div class="footer__bottom">&copy; 2025 Khaadi. All rights reserved.</div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

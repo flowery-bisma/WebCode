@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Selenium Test Results — Khaadi</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .dashboard {
+        min-height: 100vh;
+        background: var(--color-light-grey);
+      }
+
+      .dashboard__header {
+        background: var(--color-black);
+        color: var(--color-white);
+        padding: var(--spacing-xl) var(--spacing-lg);
+      }
+
+      .dashboard__header-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: var(--spacing-lg);
+      }
+
+      .dashboard__brand {
+        font-size: var(--font-size-2xl);
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .dashboard__subtitle {
+        color: #ccc;
+        font-size: var(--font-size-sm);
+        margin-top: var(--spacing-xs);
+      }
+
+      .dashboard__meta {
+        text-align: right;
+        font-size: var(--font-size-sm);
+        color: #aaa;
+      }
+
+      .dashboard__body {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-2xl);
+      }
+
+      .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: var(--spacing-md);
+        margin-bottom: var(--spacing-xl);
+      }
+
+      .summary-card {
+        background: var(--color-white);
+        border: 1px solid var(--color-dark-grey);
+        padding: var(--spacing-lg);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .summary-card__label {
+        font-size: var(--font-size-xs);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #666;
+        margin-bottom: var(--spacing-xs);
+      }
+
+      .summary-card__value {
+        font-size: var(--font-size-2xl);
+        font-weight: 700;
+        line-height: 1.1;
+      }
+
+      .summary-card--pass .summary-card__value {
+        color: #1a7f4b;
+      }
+
+      .summary-card--fail .summary-card__value {
+        color: var(--color-accent);
+      }
+
+      .summary-card--total .summary-card__value {
+        color: var(--color-black);
+      }
+
+      .progress-wrap {
+        background: var(--color-white);
+        border: 1px solid var(--color-dark-grey);
+        padding: var(--spacing-lg);
+        margin-bottom: var(--spacing-xl);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .progress-wrap__label {
+        display: flex;
+        justify-content: space-between;
+        font-size: var(--font-size-sm);
+        margin-bottom: var(--spacing-sm);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .progress-bar {
+        height: 10px;
+        background: var(--color-dark-grey);
+        overflow: hidden;
+      }
+
+      .progress-bar__pass {
+        height: 100%;
+        background: #1a7f4b;
+        float: left;
+        transition: width 0.4s ease;
+      }
+
+      .progress-bar__fail {
+        height: 100%;
+        background: var(--color-accent);
+        float: left;
+        transition: width 0.4s ease;
+      }
+
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--spacing-sm);
+        margin-bottom: var(--spacing-lg);
+        align-items: center;
+      }
+
+      .toolbar__search {
+        flex: 1;
+        min-width: 220px;
+        padding: 10px 14px;
+        border: 1px solid var(--color-dark-grey);
+        font-size: var(--font-size-sm);
+      }
+
+      .filter-btn {
+        padding: 10px 16px;
+        border: 1px solid var(--color-black);
+        background: var(--color-white);
+        font-size: var(--font-size-xs);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        transition: var(--transition-fast);
+      }
+
+      .filter-btn:hover,
+      .filter-btn.active {
+        background: var(--color-black);
+        color: var(--color-white);
+      }
+
+      .suite {
+        background: var(--color-white);
+        border: 1px solid var(--color-dark-grey);
+        margin-bottom: var(--spacing-lg);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .suite__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--spacing-md);
+        padding: var(--spacing-md) var(--spacing-lg);
+        background: var(--color-grey);
+        border-bottom: 1px solid var(--color-dark-grey);
+      }
+
+      .suite__title {
+        font-size: var(--font-size-lg);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .suite__counts {
+        font-size: var(--font-size-xs);
+        color: #666;
+      }
+
+      .test-row {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        gap: var(--spacing-md);
+        align-items: start;
+        padding: var(--spacing-md) var(--spacing-lg);
+        border-bottom: 1px solid var(--color-dark-grey);
+      }
+
+      .test-row:last-child {
+        border-bottom: none;
+      }
+
+      .test-row__name {
+        font-size: var(--font-size-sm);
+        font-weight: 500;
+      }
+
+      .test-row__markers {
+        margin-top: 4px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+
+      .marker-tag {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 2px 6px;
+        background: var(--color-grey);
+        color: #555;
+      }
+
+      .test-row__duration {
+        font-size: var(--font-size-xs);
+        color: #666;
+        white-space: nowrap;
+        padding-top: 2px;
+      }
+
+      .status-badge {
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        padding: 6px 10px;
+        white-space: nowrap;
+      }
+
+      .status-badge--passed {
+        background: #e8f5ee;
+        color: #1a7f4b;
+      }
+
+      .status-badge--failed {
+        background: #fde8ec;
+        color: var(--color-accent);
+      }
+
+      .status-badge--skipped {
+        background: #f0f0f0;
+        color: #666;
+      }
+
+      .test-row__error {
+        grid-column: 1 / -1;
+        font-size: var(--font-size-xs);
+        color: var(--color-accent);
+        background: #fff8f9;
+        border-left: 3px solid var(--color-accent);
+        padding: var(--spacing-sm) var(--spacing-md);
+        white-space: pre-wrap;
+        word-break: break-word;
+        max-height: 200px;
+        overflow-y: auto;
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: var(--spacing-2xl);
+        background: var(--color-white);
+        border: 1px dashed var(--color-dark-grey);
+      }
+
+      .empty-state h2 {
+        font-size: var(--font-size-xl);
+        margin-bottom: var(--spacing-sm);
+      }
+
+      .empty-state p {
+        color: #666;
+        font-size: var(--font-size-sm);
+      }
+
+      .empty-state code {
+        display: inline-block;
+        margin-top: var(--spacing-md);
+        padding: var(--spacing-sm) var(--spacing-md);
+        background: var(--color-grey);
+        font-size: var(--font-size-sm);
+      }
+
+      .overall-badge {
+        display: inline-block;
+        margin-top: var(--spacing-sm);
+        padding: 6px 14px;
+        font-size: var(--font-size-xs);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+
+      .overall-badge--ok {
+        background: #1a7f4b;
+        color: white;
+      }
+
+      .overall-badge--fail {
+        background: var(--color-accent);
+        color: white;
+      }
+
+      @media (max-width: 640px) {
+        .test-row {
+          grid-template-columns: 1fr;
+        }
+
+        .dashboard__meta {
+          text-align: left;
+        }
+      }
+    </style>
+  </head>
+  <body class="dashboard">
+    <header class="dashboard__header">
+      <div class="dashboard__header-inner">
+        <div>
+          <div class="dashboard__brand">Khaadi</div>
+          <p class="dashboard__subtitle">Selenium Test Results Dashboard</p>
+          <span id="overall-badge" class="overall-badge overall-badge--ok">All passed</span>
+        </div>
+        <div class="dashboard__meta">
+          <div id="generated-at">—</div>
+          <div id="framework-label">Selenium + pytest</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard__body">
+      <section class="summary-grid" id="summary-grid"></section>
+
+      <section class="progress-wrap">
+        <div class="progress-wrap__label">
+          <span>Pass rate</span>
+          <span id="pass-rate-label">0%</span>
+        </div>
+        <div class="progress-bar" id="progress-bar"></div>
+      </section>
+
+      <div class="toolbar">
+        <input
+          type="search"
+          class="toolbar__search"
+          id="search-input"
+          placeholder="Search tests…"
+          aria-label="Search tests"
+        />
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="passed">Passed</button>
+        <button type="button" class="filter-btn" data-filter="failed">Failed</button>
+        <button type="button" class="filter-btn" data-filter="skipped">Skipped</button>
+      </div>
+
+      <div id="suites-container"></div>
+      <div id="empty-state" class="empty-state" hidden>
+        <h2>No test results yet</h2>
+        <p>Run the Selenium suite, then refresh this page.</p>
+        <code>pytest</code>
+      </div>
+    </main>
+
+    <script>
+      const REPORT = {"project": "Khaadi Website", "framework": "Selenium + pytest", "generatedAt": "2026-05-20T09:37:36.640288+00:00", "exitStatus": 0, "summary": {"total": 13, "passed": 13, "failed": 0, "skipped": 0, "duration": 13.35}, "suites": [{"file": "tests\\test_homepage.py", "label": "Homepage", "passed": 4, "failed": 0, "skipped": 0, "tests": [{"id": "tests/test_homepage.py::test_homepage_title_and_logo", "name": "test homepage title and logo", "status": "passed", "duration": 0.52, "message": "", "markers": ["smoke"]}, {"id": "tests/test_homepage.py::test_homepage_new_arrivals_grid", "name": "test homepage new arrivals grid", "status": "passed", "duration": 0.5, "message": "", "markers": ["smoke"]}, {"id": "tests/test_homepage.py::test_hero_slider_dot_changes_active_slide", "name": "test hero slider dot changes active slide", "status": "passed", "duration": 0.72, "message": "", "markers": ["smoke"]}, {"id": "tests/test_homepage.py::test_category_tiles_link_to_catalog_pages", "name": "test category tiles link to catalog pages", "status": "passed", "duration": 1.75, "message": "", "markers": ["smoke"]}]}, {"file": "tests\\test_navigation.py", "label": "Navigation", "passed": 9, "failed": 0, "skipped": 0, "tests": [{"id": "tests/test_navigation.py::test_header_nav_links[Home-index.html-Khaadi]", "name": "test header nav links (Home-index.html-Khaadi)", "status": "passed", "duration": 0.74, "message": "", "markers": ["smoke"]}, {"id": "tests/test_navigation.py::test_header_nav_links[Fabric-fabric.html-Fabric]", "name": "test header nav links (Fabric-fabric.html-Fabric)", "status": "passed", "duration": 0.73, "message": "", "markers": ["smoke"]}, {"id": "tests/test_navigation.py::test_header_nav_links[Pret-ready-to-wear.html-Pret]", "name": "test header nav links (Pret-ready-to-wear.html-Pret)", "status": "passed", "duration": 0.75, "message": "", "markers": ["smoke"]}, {"id": "tests/test_navigation.py::test_header_nav_links[New In-new-in.html-New In]", "name": "test header nav links (New In-new-in.html-New In)", "status": "passed", "duration": 0.85, "message": "", "markers": ["smoke"]}, {"id": "tests/test_navigation.py::test_header_nav_links[Sale-sale.html-Sale]", "name": "test header nav links (Sale-sale.html-Sale)", "status": "passed", "duration": 0.88, "message": "", "markers": ["smoke"]}, {"id": "tests/test_navigation.py::test_header_nav_links[InstKhaadi-instakhaadi.html-InstKhaadi]", "name": "test header nav links (InstKhaadi-instakhaadi.html-InstKhaadi)", "status": "passed", "duration": 0.82, "message": "", "markers": ["smoke"]}, {"id": "tests/test_navigation.py::test_header_nav_links[Now Happening-now-happening.html-Now Happening]", "name": "test header nav links (Now Happening-now-happening.html-Now Happening)", "status": "passed", "duration": 2.13, "message": "", "markers": ["smoke"]}, {"id": "tests/test_navigation.py::test_logo_returns_to_home", "name": "test logo returns to home", "status": "passed", "duration": 0.72, "message": "", "markers": ["smoke"]}, {"id": "tests/test_navigation.py::test_footer_links_about_and_policies", "name": "test footer links about and policies", "status": "passed", "duration": 2.23, "message": "", "markers": ["smoke"]}]}], "tests": [{"id": "tests/test_homepage.py::test_homepage_title_and_logo", "name": "test homepage title and logo", "file": "tests\\test_homepage.py", "module": "Homepage", "status": "passed", "duration": 0.52, "message": "", "markers": ["smoke"]}, {"id": "tests/test_homepage.py::test_homepage_new_arrivals_grid", "name": "test homepage new arrivals grid", "file": "tests\\test_homepage.py", "module": "Homepage", "status": "passed", "duration": 0.5, "message": "", "markers": ["smoke"]}, {"id": "tests/test_homepage.py::test_hero_slider_dot_changes_active_slide", "name": "test hero slider dot changes active slide", "file": "tests\\test_homepage.py", "module": "Homepage", "status": "passed", "duration": 0.72, "message": "", "markers": ["smoke"]}, {"id": "tests/test_homepage.py::test_category_tiles_link_to_catalog_pages", "name": "test category tiles link to catalog pages", "file": "tests\\test_homepage.py", "module": "Homepage", "status": "passed", "duration": 1.75, "message": "", "markers": ["smoke"]}, {"id": "tests/test_navigation.py::test_header_nav_links[Home-index.html-Khaadi]", "name": "test header nav links (Home-index.html-Khaadi)", "file": "tests\\test_navigation.py", "module": "Navigation", "status": "passed", "duration": 0.74, "message": "", "markers": ["smoke"]}, {"id": "tests/test_navigation.py::test_header_nav_links[Fabric-fabric.html-Fabric]", "name": "test header nav links (Fabric-fabric.html-Fabric)", "file": "tests\\test_navigation.py", "module": "Navigation", "status": "passed", "duration": 0.73, "message": "", "markers": ["smoke"]}, {"id": "tests/test_navigation.py::test_header_nav_links[Pret-ready-to-wear.html-Pret]", "name": "test header nav links (Pret-ready-to-wear.html-Pret)", "file": "tests\\test_navigation.py", "module": "Navigation", "status": "passed", "duration": 0.75, "message": "", "markers": ["smoke"]}, {"id": "tests/test_navigation.py::test_header_nav_links[New In-new-in.html-New In]", "name": "test header nav links (New In-new-in.html-New In)", "file": "tests\\test_navigation.py", "module": "Navigation", "status": "passed", "duration": 0.85, "message": "", "markers": ["smoke"]}, {"id": "tests/test_navigation.py::test_header_nav_links[Sale-sale.html-Sale]", "name": "test header nav links (Sale-sale.html-Sale)", "file": "tests\\test_navigation.py", "module": "Navigation", "status": "passed", "duration": 0.88, "message": "", "markers": ["smoke"]}, {"id": "tests/test_navigation.py::test_header_nav_links[InstKhaadi-instakhaadi.html-InstKhaadi]", "name": "test header nav links (InstKhaadi-instakhaadi.html-InstKhaadi)", "file": "tests\\test_navigation.py", "module": "Navigation", "status": "passed", "duration": 0.82, "message": "", "markers": ["smoke"]}, {"id": "tests/test_navigation.py::test_header_nav_links[Now Happening-now-happening.html-Now Happening]", "name": "test header nav links (Now Happening-now-happening.html-Now Happening)", "file": "tests\\test_navigation.py", "module": "Navigation", "status": "passed", "duration": 2.13, "message": "", "markers": ["smoke"]}, {"id": "tests/test_navigation.py::test_logo_returns_to_home", "name": "test logo returns to home", "file": "tests\\test_navigation.py", "module": "Navigation", "status": "passed", "duration": 0.72, "message": "", "markers": ["smoke"]}, {"id": "tests/test_navigation.py::test_footer_links_about_and_policies", "name": "test footer links about and policies", "file": "tests\\test_navigation.py", "module": "Navigation", "status": "passed", "duration": 2.23, "message": "", "markers": ["smoke"]}]};
+
+      const $ = (id) => document.getElementById(id);
+      let activeFilter = "all";
+
+      function formatDate(iso) {
+        if (!iso) return "—";
+        try {
+          return new Date(iso).toLocaleString();
+        } catch {
+          return iso;
+        }
+      }
+
+      function renderSummary(summary) {
+        const cards = [
+          { label: "Total tests", value: summary.total, cls: "summary-card--total" },
+          { label: "Passed", value: summary.passed, cls: "summary-card--pass" },
+          { label: "Failed", value: summary.failed, cls: "summary-card--fail" },
+          { label: "Skipped", value: summary.skipped, cls: "" },
+          { label: "Duration (s)", value: summary.duration, cls: "" },
+        ];
+
+        $("summary-grid").innerHTML = cards
+          .map(
+            (c) => `
+          <article class="summary-card ${c.cls}">
+            <div class="summary-card__label">${c.label}</div>
+            <div class="summary-card__value">${c.value}</div>
+          </article>`
+          )
+          .join("");
+
+        const total = summary.total || 1;
+        const passPct = Math.round((summary.passed / total) * 100);
+        const failPct = Math.round((summary.failed / total) * 100);
+        $("pass-rate-label").textContent = `${passPct}% passed`;
+        $("progress-bar").innerHTML = `
+          <div class="progress-bar__pass" style="width:${passPct}%"></div>
+          <div class="progress-bar__fail" style="width:${failPct}%"></div>`;
+      }
+
+      function matchesFilter(status) {
+        if (activeFilter === "all") return true;
+        return status === activeFilter;
+      }
+
+      function matchesSearch(name) {
+        const q = $("search-input").value.trim().toLowerCase();
+        if (!q) return true;
+        return name.toLowerCase().includes(q);
+      }
+
+      function renderSuites(suites) {
+        const container = $("suites-container");
+        const visibleSuites = [];
+
+        container.innerHTML = suites
+          .map((suite) => {
+            const tests = suite.tests.filter(
+              (t) => matchesFilter(t.status) && matchesSearch(t.name)
+            );
+            if (!tests.length) return "";
+
+            visibleSuites.push(suite.label);
+
+            const rows = tests
+              .map((t) => {
+                const markers = (t.markers || [])
+                  .map((m) => `<span class="marker-tag">${m}</span>`)
+                  .join("");
+                const error =
+                  t.status === "failed" && t.message
+                    ? `<pre class="test-row__error">${escapeHtml(t.message)}</pre>`
+                    : "";
+
+                return `
+              <div class="test-row" data-status="${t.status}">
+                <div>
+                  <div class="test-row__name">${escapeHtml(t.name)}</div>
+                  ${markers ? `<div class="test-row__markers">${markers}</div>` : ""}
+                </div>
+                <span class="test-row__duration">${t.duration}s</span>
+                <span class="status-badge status-badge--${t.status}">${t.status}</span>
+                ${error}
+              </div>`;
+              })
+              .join("");
+
+            return `
+            <section class="suite" data-suite="${escapeHtml(suite.label)}">
+              <header class="suite__header">
+                <h2 class="suite__title">${escapeHtml(suite.label)}</h2>
+                <span class="suite__counts">
+                  ${suite.passed} passed · ${suite.failed} failed · ${suite.skipped} skipped
+                </span>
+              </header>
+              ${rows}
+            </section>`;
+          })
+          .join("");
+
+        $("empty-state").hidden = visibleSuites.length > 0 || !suites.length;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function updateOverallBadge(summary, exitStatus) {
+        const badge = $("overall-badge");
+        const allPass = summary.failed === 0 && exitStatus === 0;
+        badge.textContent = allPass ? "All passed" : "Failures detected";
+        badge.className = `overall-badge ${allPass ? "overall-badge--ok" : "overall-badge--fail"}`;
+      }
+
+      function init() {
+        if (!REPORT || !REPORT.summary || REPORT.summary.total === 0) {
+          $("empty-state").hidden = false;
+          $("summary-grid").innerHTML = "";
+          $("progress-bar").innerHTML = "";
+          return;
+        }
+
+        $("generated-at").textContent = `Last run: ${formatDate(REPORT.generatedAt)}`;
+        if (REPORT.framework) {
+          $("framework-label").textContent = REPORT.framework;
+        }
+
+        renderSummary(REPORT.summary);
+        updateOverallBadge(REPORT.summary, REPORT.exitStatus);
+        renderSuites(REPORT.suites || []);
+
+        $("search-input").addEventListener("input", () => renderSuites(REPORT.suites || []));
+
+        document.querySelectorAll(".filter-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            activeFilter = btn.dataset.filter;
+            renderSuites(REPORT.suites || []);
+          });
+        });
+      }
+
+      init();
+    </script>
+  </body>
+</html>

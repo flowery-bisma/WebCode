@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Khaadi</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar__container">
+            <a href="index.html" class="navbar__logo">KHAADI</a>
+            <div class="navbar__menu">
+                <a href="index.html" class="navbar__link">Home</a>
+                <a href="fabric.html" class="navbar__link">Fabric</a>
+                <a href="ready-to-wear.html" class="navbar__link">Pret</a>
+                <a href="new-in.html" class="navbar__link">New In</a>
+                <a href="sale.html" class="navbar__link">Sale</a>
+                <a href="instakhaadi.html" class="navbar__link">InstKhaadi</a>
+                <a href="now-happening.html" class="navbar__link">Now Happening</a>
+            </div>
+            <div class="navbar__icons">
+                <button class="navbar__search-btn" onclick="toggleSearch()">🔍</button>
+                <a href="cart.html" class="navbar__cart">
+                    🛍️ <span id="cart-count" class="navbar__cart-count">0</span>
+                </a>
+            </div>
+            <button class="navbar__toggle" onclick="toggleMenu()">☰</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-section__content">
+                <h1 class="hero-section__title">Contact Us</h1>
+                <p class="hero-section__subtitle">We'd Love to Hear From You</p>
+            </div>
+        </section>
+
+        <!-- Contact Content -->
+        <section class="contact-section">
+            <div class="contact-container">
+                <div class="contact-form-wrapper">
+                    <h2 class="contact-form__title">Send us a Message</h2>
+                    <form class="contact-form" onsubmit="handleContactSubmit(event)">
+                        <div class="form-group">
+                            <label for="name" class="form-group__label">Full Name</label>
+                            <input type="text" id="name" name="name" class="form-group__input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" class="form-group__label">Email Address</label>
+                            <input type="email" id="email" name="email" class="form-group__input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone" class="form-group__label">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" class="form-group__input">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject" class="form-group__label">Subject</label>
+                            <select id="subject" name="subject" class="form-group__input" required>
+                                <option value="">Select a subject</option>
+                                <option value="orders">Order Inquiry</option>
+                                <option value="returns">Returns & Exchanges</option>
+                                <option value="feedback">Feedback</option>
+                                <option value="partnership">Partnership</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message" class="form-group__label">Message</label>
+                            <textarea id="message" name="message" class="form-group__textarea" rows="5" required></textarea>
+                        </div>
+
+                        <button type="submit" class="contact-form__button">Send Message</button>
+                    </form>
+                </div>
+
+                <div class="contact-info-wrapper">
+                    <h2 class="contact-info__title">Get in Touch</h2>
+                    
+                    <div class="contact-info-block">
+                        <h3 class="contact-info-block__heading">Office Address</h3>
+                        <p class="contact-info-block__text">
+                            Khaadi Headquarters<br>
+                            234 Fashion District<br>
+                            Karachi, Pakistan 75500
+                        </p>
+                    </div>
+
+                    <div class="contact-info-block">
+                        <h3 class="contact-info-block__heading">Email</h3>
+                        <p class="contact-info-block__text">
+                            info@khaadi.pk<br>
+                            support@khaadi.pk<br>
+                            orders@khaadi.pk
+                        </p>
+                    </div>
+
+                    <div class="contact-info-block">
+                        <h3 class="contact-info-block__heading">Phone</h3>
+                        <p class="contact-info-block__text">
+                            +92 21 3456 7890<br>
+                            +92 21 3456 7891<br>
+                            Toll Free: 0800-KHAADI-1
+                        </p>
+                    </div>
+
+                    <div class="contact-info-block">
+                        <h3 class="contact-info-block__heading">Business Hours</h3>
+                        <p class="contact-info-block__text">
+                            Monday - Friday: 9:00 AM - 6:00 PM<br>
+                            Saturday: 10:00 AM - 5:00 PM<br>
+                            Sunday: Closed
+                        </p>
+                    </div>
+
+                    <div class="contact-info-block">
+                        <h3 class="contact-info-block__heading">Follow Us</h3>
+                        <div class="contact-social">
+                            <a href="#" class="contact-social__link">Instagram</a>
+                            <a href="#" class="contact-social__link">Facebook</a>
+                            <a href="#" class="contact-social__link">Twitter</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer__grid">
+            <div>
+                <h3 class="footer__section-title">About Khaadi</h3>
+                <a href="about.html" class="footer__link">Our Story</a>
+                <a href="sustainability.html" class="footer__link">Sustainability</a>
+                <a href="#" class="footer__link">Careers</a>
+            </div>
+            <div>
+                <h3 class="footer__section-title">Customer Service</h3>
+                <a href="contact.html" class="footer__link">Contact Us</a>
+                <a href="shipping.html" class="footer__link">Shipping Info</a>
+                <a href="returns.html" class="footer__link">Returns</a>
+            </div>
+            <div>
+                <h3 class="footer__section-title">Policies</h3>
+                <a href="privacy-policy.html" class="footer__link">Privacy Policy</a>
+                <a href="terms.html" class="footer__link">Terms of Service</a>
+                <a href="size-guide.html" class="footer__link">Size Guide</a>
+            </div>
+            <div>
+                <h3 class="footer__section-title">Follow Us</h3>
+                <a href="#" class="footer__link">Instagram</a>
+                <a href="#" class="footer__link">Facebook</a>
+                <a href="#" class="footer__link">Pinterest</a>
+            </div>
+        </div>
+        <div class="footer__bottom">&copy; 2025 Khaadi. All rights reserved.</div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
